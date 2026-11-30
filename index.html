@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f5f6f3] text-gray-800 min-h-screen p-3 md:p-8">
+
+    <div class="max-w-7xl mx-auto bg-white min-h-screen rounded-3xl p-5 md:p-8">
+
+        <!-- Header -->
+        <header class="flex flex-wrap items-center justify-between gap-4 mb-10">
+
+            <h1 class="text-2xl font-bold text-[#3f7a2e]">
+                FloraDesk
+            </h1>
+
+            <nav class="bg-[#d9f5e3] rounded-full p-1 flex gap-1">
+                <a href="#dashboard"
+                   class="bg-[#3f7a2e] text-white px-4 py-2 rounded-full text-sm">
+                    Home
+                </a>
+
+                <a href="#inventory"
+                   class="px-4 py-2 rounded-full text-sm hover:bg-white">
+                    Inventory
+                </a>
+
+                <a href="#weather"
+                   class="px-4 py-2 rounded-full text-sm hover:bg-white">
+                    Weather
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:block text-right">
+                    <p class="text-sm font-medium">Flora Desk</p>
+                    <p class="text-xs text-gray-500">Nursery management</p>
+                </div>
+
+                <div class="w-10 h-10 rounded-full overflow-hidden">
+                    <img src="assets/images/logo.png"
+                        alt="Flora Desk logo"
+                        class="w-full h-full object-cover">
+                </div>
+            </div>
+
+        </header>
+
+
+        <section id="dashboard"
+                 class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-8">
+
+            <div>
+                <p class="text-gray-500 text-sm">Hello, Welcome Here </p>
+
+                <h2 class="text-3xl font-bold mt-1">
+                    Your plants, all in one place
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Manage and monitor your nursery inventory.
+                </p>
+            </div>
+
+            <button id="add-plant"
+                    class="bg-[#3f7a2e] text-white px-5 py-3 rounded-full hover:bg-[#2d5721]">
+                + Add Plant
+            </button>
+
+        </section>
+
+
+        <!-- statistics -->
+        <section id="kpis"
+                 class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+
+            <div class="bg-[#f5f6f3] p-5 rounded-2xl">
+                <p class="text-sm text-gray-500">Plant References</p>
+                <h3 id="total-references"
+                    class="text-3xl font-bold mt-2">
+                    0
+                </h3>
+            </div>
+
+            <div class="bg-[#f5f6f3] p-5 rounded-2xl">
+                <p class="text-sm text-gray-500">Total Units</p>
+                <h3 id="total-units"
+                    class="text-3xl font-bold mt-2">
+                    0
+                </h3>
+            </div>
+
+            <div class="bg-[#f5f6f3] p-5 rounded-2xl">
+                <p class="text-sm text-gray-500">Stock Value</p>
+                <h3 id="total-value"
+                    class="text-3xl font-bold mt-2">
+                    0 DH
+                </h3>
+            </div>
+
+        </section>
+
+
+        <!-- main section -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+
+            <div id="inventory" class="lg:col-span-2">
+
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <h2 class="text-xl font-bold">Plant Inventory</h2>
+                        <p class="text-sm text-gray-500 mt-1">
+                            Explore your plants
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- search o filter -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+
+                    <input type="text"
+                           id="search"
+                           placeholder="Search plants..."
+                           class="flex-1 bg-[#f5f6f3] p-3 rounded-xl outline-none">
+
+                    <select id="category-filter"
+                            class="bg-[#f5f6f3] p-3 rounded-xl">
+                        <option value="all">All Categories</option>
+                        <option value="Indoor">Indoor</option>
+                        <option value="Outdoor">Outdoor</option>
+                        <option value="Succulentes">Succulentes</option>
+                        <option value="Arbres">Trees</option>
+                    </select>
+
+                    <select id="sort"
+                            class="bg-[#f5f6f3] p-3 rounded-xl">
+                        <option value="name-asc">Name A-Z</option>
+                        <option value="name-desc">Name Z-A</option>
+                        <option value="price-asc">Price ↑</option>
+                        <option value="price-desc">Price ↓</option>
+                        <option value="quantity-asc">Quantity ↑</option>
+                        <option value="quantity-desc">Quantity ↓</option>
+                    </select>
+
+                </div>
+
+
+                <!-- lcards -->
+                <div id="plants-list"
+                     class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                </div>
+
+                <p id="empty-message"
+                   class="hidden text-center text-gray-500 py-10">
+                    No plants found.
+                </p>
+
+            </div>
+
+
+            <!-- lweather -->
+            <aside id="weather">
+
+                <div class="bg-[#f5f6f3] rounded-2xl p-5">
+
+                    <h2 class="text-xl font-bold">Weather</h2>
+
+                    <p class="text-gray-500 text-sm mt-1">
+                        Weather conditions for your city
+                    </p>
+
+                <div class="relative mt-5">
+
+                    <input
+                        type="text"
+                        id="city"
+                        placeholder="Search for a city..."
+                        class="w-full bg-white p-3 rounded-xl outline-none"
+                    >
+
+                    <div id="city-results"
+                        class="hidden absolute w-full bg-white rounded-xl shadow-md mt-2 z-10">
+                    </div>
+
+                </div>
+
+
+                    <div class="bg-white rounded-2xl p-5 mt-4">
+
+                        <p class="text-sm text-gray-500">Temperature</p>
+
+                        <h3 id="temperature"
+                            class="text-5xl font-bold text-[#3f7a2e] mt-3">
+                            --°C
+                        </h3>
+
+                        <p id="weather-description"
+                           class="text-gray-500 mt-3">
+                            Weather information
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-[#d9f5e3] rounded-2xl p-4 mt-4">
+
+                        <p class="font-semibold text-[#3f7a2e]">
+                            Plant Care Tip
+                        </p>
+
+                        <p id="weather-tip"
+                           class="text-sm mt-2">
+                            Your agricultural advice will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
