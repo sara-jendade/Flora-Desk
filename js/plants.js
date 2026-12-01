@@ -42,6 +42,23 @@ export function afficher(tableau) {
 
                 <p class="font-bold text-[#3f7a2e] mt-2">${plant.price} DH</p>
 
+                <div class="flex gap-2 mt-3">
+
+                <button
+                    data-id="${plant.id}"
+                    class="delete bg-red-500 text-white text-sm rounded-xl px-7 py-1.5">
+                    Delete
+                </button>
+
+
+                <button
+                    data-id="${plant.id}"
+                    class="edit bg-green-500 text-white text-sm rounded-xl px-3 py-1.5">
+                    Modification
+                </button>
+
+                </div>
+
             </div> 
             
             `;
