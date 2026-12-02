@@ -51,28 +51,6 @@
         </header>
 
 
-        <section id="dashboard"
-                 class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-8">
-
-            <div>
-                <p class="text-gray-500 text-sm">Hello, Welcome Here </p>
-
-                <h2 class="text-3xl font-bold mt-1">
-                    Your plants, all in one place
-                </h2>
-
-                <p class="text-gray-500 mt-2">
-                    Manage and monitor your nursery inventory.
-                </p>
-            </div>
-
-            <button id="add-plant"
-                    class="bg-[#3f7a2e] text-white px-5 py-3 rounded-full hover:bg-[#2d5721]">
-                + Add Plant
-            </button>
-
-        </section>
-
 
         <!-- statistics -->
         <section id="kpis"
@@ -221,6 +199,46 @@
 
                     </div>
 
+                </div>
+
+
+
+                <div class="bg-white rounded-2xl p-5  border mt-4" >
+                    
+                    <h2 class="text-xl font-bold mb-4"> Add a Plant </h2>
+
+                    <form id="form" class="flex flex-col gap-3">
+
+                        <input id="name" type="text" placeholder="Plant name"
+                            class="bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="scientific-name" type="text" placeholder="Scientific name"
+                            class="bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="category" type="text" placeholder="Category"
+                            class="bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="price" type="number" min="0" placeholder="Price"
+                            class="bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="quantity" type="number" placeholder="Quantity"
+                            class="bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="exposure" type="text" placeholder="Exposure"
+                            class="bg-[#f5f6f3] p-3 rounded-xl">
+
+                        <input id="watering" type="text" placeholder="Watering"
+                            class="bg-[#f5f6f3] p-3 rounded-xl">
+
+                        <input id="image" type="text" placeholder="Image URL"
+                            class="bg-[#f5f6f3] p-3 rounded-xl">
+
+                        <button type="submit"
+                                class="bg-[#3f7a2e] text-white p-3 rounded-xl hover:bg-[#2d5721]">
+                            Add Plant
+                        </button>
+
+                    </form>
                 </div>
 
             </aside>
