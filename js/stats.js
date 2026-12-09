@@ -1,4 +1,6 @@
 export function price(plants) {
+
+    
     let total = document.getElementById("total");
 
     // console.log(plants);
@@ -21,4 +23,8 @@ export function units(plants) {
     let tout = document.getElementById("total-units");
 
     tout.textContent = plants.reduce((acc, one) => acc + one.quantity, 0);
+
+    
 }
+
+
