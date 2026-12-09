@@ -30,7 +30,7 @@ export function afficher(tableau) {
         liste.innerHTML += `
 
 
-            <div class="bg-white rounded-2xl border p-4">
+            <div data-id="${plant.id}"  class="bg-white rounded-2xl border p-4">
 
                 <img src="${plant.image}" class="w-full h-40 object-cover rounded-xl">
 
@@ -64,5 +64,6 @@ export function afficher(tableau) {
             </div> 
             
             `;
+
     });
 }
