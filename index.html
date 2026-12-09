@@ -7,78 +7,55 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-[#f5f6f3] text-gray-800 min-h-screen p-3 md:p-8">
+<body class="bg-[#3f7a2e] text-gray-800 min-h-screen p-3 sm:p-5 md:p-8">
 
-    <div class="max-w-7xl mx-auto bg-white min-h-screen rounded-3xl p-5 md:p-8">
+    <div class="w-full max-w-7xl mx-auto bg-white/50 min-h-screen rounded-3xl p-4 sm:p-5 md:p-8">
 
-        <!-- Header -->
         <header class="flex flex-wrap items-center justify-between gap-4 mb-10">
 
             <h1 class="text-2xl font-bold text-[#3f7a2e]">
                 FloraDesk
             </h1>
+            
+        <nav class="bg-[#d9f5e3] rounded-full p-1 flex flex-wrap gap-1 max-w-full">
 
-            <nav class="bg-[#d9f5e3] rounded-full p-1 flex gap-1">
-                <a href="#dashboard"
-                   class="bg-[#3f7a2e] text-white px-4 py-2 rounded-full text-sm">
-                    Home
-                </a>
+            <a href="#dashboard"
+            class="bg-[#3f7a2e] text-white px-3 sm:px-4 py-2 rounded-full text-sm">
+                Home
+            </a>
 
-                <a href="#inventory"
-                   class="px-4 py-2 rounded-full text-sm hover:bg-white">
-                    Inventory
-                </a>
+            <a href="#inventory"
+            class="px-3 sm:px-4 py-2 rounded-full text-sm hover:bg-white">
+                Inventory
+            </a>
 
-                <a href="#weather"
-                   class="px-4 py-2 rounded-full text-sm hover:bg-white">
-                    Weather
-                </a>
-            </nav>
+            <a href="#weather-dashboard"
+            class="px-3 sm:px-4 py-2 rounded-full text-sm hover:bg-white">
+                Weather
+            </a>
 
-            <div class="flex items-center gap-3">
-                <div class="hidden sm:block text-right">
-                    <p class="text-sm font-medium">Flora Desk</p>
-                    <p class="text-xs text-gray-500">Nursery management</p>
+        </nav>
+
+            <div class="bg-[#3f7a2e] text-white px-3 sm:px-4 py-1 rounded-full text-sm">
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:block text-right">
+                        <p class="text-x font-medium">Flora Desk</p>
+                    </div>
+
+                    <div class="w-10 h-10 rounded-full overflow-hidden">
+                        <img src="assets/images/logo.png"
+                             alt="Flora Desk logo"
+                             class="w-full h-full object-cover">
+                    </div>
                 </div>
 
-                <div class="w-10 h-10 rounded-full overflow-hidden">
-                    <img src="assets/images/logo.png"
-                        alt="Flora Desk logo"
-                        class="w-full h-full object-cover">
-                </div>
             </div>
-
         </header>
 
+        <section id="kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
 
-        <section id="dashboard"
-                 class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-8">
-
-            <div>
-                <p class="text-gray-500 text-sm">Hello, Welcome Here </p>
-
-                <h2 class="text-3xl font-bold mt-1">
-                    Your plants, all in one place
-                </h2>
-
-                <p class="text-gray-500 mt-2">
-                    Manage and monitor your nursery inventory.
-                </p>
-            </div>
-
-            <button id="add-plant"
-                    class="bg-[#3f7a2e] text-white px-5 py-3 rounded-full hover:bg-[#2d5721]">
-                + Add Plant
-            </button>
-
-        </section>
-
-
-        <!-- statistics -->
-        <section id="kpis"
-                 class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-
-            <div class="bg-[#f5f6f3] p-5 rounded-2xl">
+            <div class="bg-[#f5f6f3] p-4 sm:p-5 rounded-2xl">
                 <p class="text-sm text-gray-500">Plant References</p>
                 <h3 id="total-references"
                     class="text-3xl font-bold mt-2">
@@ -86,7 +63,7 @@
                 </h3>
             </div>
 
-            <div class="bg-[#f5f6f3] p-5 rounded-2xl">
+            <div class="bg-[#f5f6f3] p-4 sm:p-5 rounded-2xl">
                 <p class="text-sm text-gray-500">Total Units</p>
                 <h3 id="total-units"
                     class="text-3xl font-bold mt-2">
@@ -94,86 +71,23 @@
                 </h3>
             </div>
 
-            <div class="bg-[#f5f6f3] p-5 rounded-2xl">
+            <div class="bg-[#f5f6f3] p-4 sm:p-5 rounded-2xl">
                 <p class="text-sm text-gray-500">Stock Value</p>
+                <p class="text-sm text-gray-500">Price x Quantity</p>
+
                 <h3 id="total"
                     class="text-3xl font-bold mt-2">
                     0 DH
                 </h3>
             </div>
 
-        </section>
+            <div class="col-span-full w-full max-w-full overflow-x-hidden bg-[#f5f6f3] rounded-2xl p-4 sm:p-5">
 
+                <h2 class="text-xl font-bold">Weather</h2>
 
-        <!-- main section -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-
-            <div id="inventory" class="lg:col-span-2">
-
-                <div class="flex justify-between items-center mb-5">
-                    <div>
-                        <h2 class="text-xl font-bold">Plant Inventory</h2>
-                        <p class="text-sm text-gray-500 mt-1">
-                            Explore your plants
-                        </p>
-                    </div>
-                </div>
-
-
-                <!-- search o filter -->
-                <div class="flex flex-col sm:flex-row gap-3 mb-5">
-
-                    <input type="text"
-                           id="search"
-                           placeholder="Search plants..."
-                           class="flex-1 bg-[#f5f6f3] p-3 rounded-xl outline-none">
-
-                    <select id="category-filter"
-                            class="bg-[#f5f6f3] p-3 rounded-xl">
-                        <option value="all">All Categories</option>
-                        <option value="Indoor">Indoor</option>
-                        <option value="Outdoor">Outdoor</option>
-                        <option value="Succulentes">Succulentes</option>
-                        <option value="Arbres">Trees</option>
-                    </select>
-
-                    <select id="sort"
-                            class="bg-[#f5f6f3] p-3 rounded-xl">
-                        <option value="name-asc">Name A-Z</option>
-                        <option value="name-desc">Name Z-A</option>
-                        <option value="price-asc">Price ↑</option>
-                        <option value="price-desc">Price ↓</option>
-                        <option value="quantity-asc">Quantity ↑</option>
-                        <option value="quantity-desc">Quantity ↓</option>
-                    </select>
-
-                </div>
-
-
-                <!-- lcards -->
-                <div id="plants-list"
-                     class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                </div>
-
-                <p id="empty-message"
-                   class="hidden text-center text-gray-500 py-10">
-                    No plants found.
+                <p class="text-gray-500 text-sm mt-1">
+                    Weather conditions for your city
                 </p>
-
-            </div>
-
-
-            <!-- lweather -->
-            <aside id="weather">
-
-                <div class="bg-[#f5f6f3] rounded-2xl p-5">
-
-                    <h2 class="text-xl font-bold">Weather</h2>
-
-                    <p class="text-gray-500 text-sm mt-1">
-                        Weather conditions for your city
-                    </p>
 
                 <div class="relative mt-5">
 
@@ -190,29 +104,144 @@
 
                 </div>
 
+                <div class="bg-white rounded-2xl p-4 sm:p-5 mt-4">
 
-                    <div class="bg-white rounded-2xl p-5 mt-4">
+                    <p class="text-sm text-gray-500">Temperature</p>
 
-                        <p class="text-sm text-gray-500">Temperature</p>
+                    <h3 id="temperature"
+                        class="text-4xl sm:text-5xl font-bold text-[#3f7a2e] mt-3">
+                        --°C
+                    </h3>
 
-                        <h3 id="temperature"
-                            class="text-5xl font-bold text-[#3f7a2e] mt-3">
-                            --°C
-                        </h3>
+                    <p id="weather-description"
+                       class="text-gray-500 mt-3">
+                        Weather information
+                    </p>
 
-                        <p id="weather-description"
-                           class="text-gray-500 mt-3">
-                            Weather information
-                        </p>
+                </div>
 
+            </div>
+
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <div id="inventory" class="min-w-0">
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+
+                    <input type="text"
+                           id="search"
+                           placeholder="Search plants..."
+                           class="w-full sm:flex-1 min-w-0 bg-[#f5f6f3] p-3 rounded-xl text-sm sm:text-base">
+
+                    <select id="category-filter"
+                            class="w-full sm:w-auto sm:flex-1 min-w-0 bg-[#f5f6f3] p-3 rounded-xl">
+                        <option value="all">All Categories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+
+                    <select id="sort"
+                            class="w-full sm:w-auto sm:flex-1 min-w-0 bg-[#f5f6f3] p-3 rounded-xl">
+                        <option value="name-asc">Name A-Z</option>
+                        <option value="name-desc">Name Z-A</option>
+                        <option value="price-asc">Price ↑</option>
+                        <option value="price-desc">Price ↓</option>
+                        <option value="quantity-asc">Quantity ↑</option>
+                        <option value="quantity-desc">Quantity ↓</option>
+                    </select>
+
+                </div>
+
+                <div id="plants-list"
+
+                
+                
+                     class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                </div>
+
+                <div id="pagination"
+                    class="flex justify-center items-center gap-2 mt-6 flex-wrap">
+                </div>
+
+                <p id="empty-message"
+                   class="hidden text-center text-gray-500 py-10">
+                    No plants found.
+                </p>
+
+            </div>
+
+            <aside id="weather" class="min-w-0">
+
+                <div class="bg-white rounded-2xl border p-4">
+
+                    <h2 class="text-xl font-bold mb-4">
+                        Add a Plant
+                    </h2>
+
+                    <form id="form" class="flex flex-col gap-3">
+
+                        <input id="name" type="text" placeholder="Plant name"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="scientific-name" type="text" placeholder="Scientific name"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="category" type="text" placeholder="Category"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="price" type="number" min="0" placeholder="Price"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="quantity" type="number" placeholder="Quantity"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="exposure" type="text" placeholder="Exposure"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="watering" type="text" placeholder="Watering"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl" required>
+
+                        <input id="image" type="text" placeholder="Image URL"
+                            class="w-full min-w-0 bg-[#f5f6f3] p-3 rounded-xl">
+
+                        <button type="submit"
+                                class="w-full bg-[#3f7a2e] text-white p-3 rounded-xl hover:bg-[#2d5721]">
+                            Add Plant
+                        </button>
+                        <div id="delete-modal"
+                        class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+
+                        <div class="bg-white rounded-2xl p-6 w-full max-w-sm">
+                            <h2 class="text-lg font-bold mb-2">Confirm deletion</h2>
+
+                            <p class="text-gray-600 mb-5">
+                                Are you sure you want to delete this plant?
+                            </p>
+
+                            <div class="flex justify-end gap-3">
+                                <button id="cancel-delete"
+                                        class="px-4 py-2 rounded-xl bg-gray-200">
+                                    Cancel
+                                </button>
+
+                                <button id="confirm-delete"
+                                        class="px-4 py-2 rounded-xl bg-red-500 text-white">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
+                    </form>
                 </div>
 
             </aside>
 
         </section>
-
 
     </div>
 
