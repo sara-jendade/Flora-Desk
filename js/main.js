@@ -1,8 +1,8 @@
 import { chargerPlants, afficher } from "./plants.js";
-import { units } from "./stats.js";
-import { price } from "./stats.js";
-import { references } from "./stats.js";
-import { deelete } from "./crud.js";
+import { price, references, units } from "./stats.js";
+import { filtrer } from "./filters.js";
+import { add, deelete, Modification } from "./crud.js";
+import { findcity } from "./handleweather.js";
 
 async function init() {
     const plants = await chargerPlants();
@@ -11,16 +11,11 @@ async function init() {
     price(plants);
     references(plants);
     units(plants);
+    filtrer(plants);
+    add();
     deelete();
+    Modification();
+    findcity();
 }
 
 init();
-
-
-
-
-// delete.addEventListener("click" , e()=>{
-
-//     plants = plants.filter(one => one.id !== one.id)
-// });
-
