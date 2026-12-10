@@ -53,10 +53,23 @@ export function filtrer(plants) {
 
 
         afficher(resultat);
+
+
+        const message = document.getElementById("empty-message");
+
+        if (resultat.length === 0) {
+            message.classList.remove("hidden");
+        } else {
+            message.classList.add("hidden");
+        }
+
+
     }
 
     search.addEventListener("input", appliquerFiltres);
      category.addEventListener("change", appliquerFiltres);
      sort.addEventListener("change", appliquerFiltres);
 }
+
+
 
