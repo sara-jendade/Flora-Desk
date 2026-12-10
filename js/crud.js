@@ -1,6 +1,7 @@
 import { plants, afficher } from "./plants.js";
 import { price, references, units } from "./stats.js";
 
+
 export function add() {
     const form = document.getElementById("form");
     const button = form.querySelector('button[type="submit"]');
@@ -136,10 +137,7 @@ export function Modification() {
                 form.dataset.editId = plant.id;
                 button.textContent = "Save Modification";
 
-                form.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
+
             }
         }
     });
